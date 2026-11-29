@@ -120,6 +120,26 @@ At the end of every step, help that partner write their `REVIEW_LOG.md` entries 
    (TicTacToeTheme, no dynamic colour), Spacing.kt (4 8 12 16 24 32 and BoardMaxSize = 480.dp), Shape.kt."*
 5. Commit: `Step 2: game rules, tests and theme`. Push.
 
+**Open fix for Rom (found by Liron, 2026-11-29):** the app builds and installs, but `AndroidManifest.xml` does not
+declare `MainActivity`, so it cannot launch ("Activity class … does not exist"). Inside `<application>` (change its
+self-closing `/>` to `>` … `</application>`), add:
+
+```xml
+<activity
+    android:name=".MainActivity"
+    android:exported="true"
+    android:theme="@style/Theme.TicTacToe">
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>
+</activity>
+```
+
+Then: `./gradlew assembleDebug`, run on the emulator and see "Hello Android!". Commit `Step 2: declare MainActivity
+in the manifest`, push, and delete this note in the same commit. Also: is the branch `step-2-fix-template` still
+needed? The fix is already on `main`.
+
 ### Step 3 · Liron
 
 1. Plan mode: *"Read SPEC.md and CLAUDE.md. Plan step 3: GameScreen (state with rememberSaveable and GameSaver),
