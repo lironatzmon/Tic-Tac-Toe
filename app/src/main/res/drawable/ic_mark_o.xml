@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The O mark. White is only a placeholder: Icon tints it with the theme's tertiary colour. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12,4.75 A7.25,7.25 0 1,1 11.99,4.75 Z"
+        android:strokeWidth="2.5"
+        android:strokeColor="@android:color/white" />
+</vector>

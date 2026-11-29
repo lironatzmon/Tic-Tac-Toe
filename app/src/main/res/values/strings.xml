@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">Tic Tac Toe</string>
+
+    <!-- The marks are the same in every language. -->
+    <string name="mark_x" translatable="false">X</string>
+    <string name="mark_o" translatable="false">O</string>
+
+    <!-- %1$s is the mark, X or O. -->
+    <string name="status_turn">%1$s\'s turn</string>
+    <string name="status_wins">%1$s wins</string>
+    <string name="status_draw">Draw</string>
+    <string name="play_again">Play again</string>
+
+    <!-- Read by TalkBack for each cell. %1$d row, %2$d column (from 1), %3$s the mark or cell_empty. -->
+    <string name="cell_description">Row %1$d, column %2$d, %3$s</string>
+    <string name="cell_empty">empty</string>
 </resources>
