@@ -129,11 +129,23 @@ At the end of every step, help that partner write their `REVIEW_LOG.md` entries 
 
 ### Step 4 · Rom
 
+Read `docs/lecture-04-checklist.md` first: it is what lecture 4 grades.
+
 1. *"Add ui/preview/ThemePreviews.kt (light, dark, Hebrew, font 200%, 320 dp phone, landscape, tablet) and put
-   @ThemePreviews on GameContent (new game, mid-game, X wins, draw), Board and Cell."*
-2. *"Add res/values-he/strings.xml with the Hebrew for every string in values/strings.xml."*
-3. Open every preview. Fix what is cut off, unreadable or not mirrored. Run on the emulator in Hebrew and in
-   landscape. Commit: `Step 4: Hebrew and previews`. Push.
+   @ThemePreviews on GameContent (new game, mid-game, X wins, draw), Board and Cell. Every preview wraps the
+   component in TicTacToeTheme { Surface { … } } and is private."*
+2. *"Add res/values-he/strings.xml with the Hebrew for every string in values/strings.xml, with the same
+   placeholders. Do not translate mark_x and mark_o. List any string where you were unsure of the wording."*
+3. *"Turn on per-app language: androidResources { generateLocaleConfig = true } in app/build.gradle.kts, and
+   app/src/main/res/resources.properties with unqualifiedResLocale=en-US."*
+4. *"Remove what the template left and we do not use: res/values/colors.xml (purple colours), the commented-out
+   styles and the fontSize overrides in ui/theme/Type.kt (use Material's default Typography()). Add .idea/ to
+   .gitignore and remove it from git with git rm -r --cached .idea. Then ./gradlew assembleDebug and test."*
+5. Open every preview. Fix what is cut off, unreadable or not mirrored. Run on the emulator in Hebrew
+   (`adb shell cmd locale set-app-locales com.colman.tictactoe --locales he`), dark mode and font 200%
+   (`adb shell cmd uimode night yes && adb shell settings put system font_scale 2.0`) and landscape.
+   Undo: `--locales en-US`, `night no`, `font_scale 1.0`.
+6. Commit: `Step 4: Hebrew, previews and cleanup`. Push.
 
 ### Step 5 · Both
 
