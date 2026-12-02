@@ -18,35 +18,7 @@ Things the agent got wrong, how we noticed, and how we fixed them. Each entry en
 - **Rule:** `CLAUDE.md`, Never: writing the whole app in one session; each partner builds only their own step.
   Team plan: the agent asks which partner it works with and works only on that partner's open step.
 
-## 2 · The work plan was not split equally (Liron, step 1)
-
-- **Generated:** the agent's first team plan gave Liron steps 1, 3 and half of 5 and 6, and Rom steps 2, 4 and the
-  other halves. Step 3, the whole game screen with the theme, was by far the biggest code step, and it was Liron's.
-- **Why wrong:** the assignment is graded for the pair, and both partners must be able to explain the code they
-  wrote. An uneven plan means one partner writes most of the app and owns most of it.
-- **Found by:** Liron asked the agent directly: "did you split it equally?". The agent checked its own table and
-  admitted it had not.
-- **Fix:** the plan was rebalanced before any code: the theme moved from step 3 to Rom's step 2, so each partner has
-  two code steps of similar size (Rom: rules and theme, then Hebrew and previews; Liron: spec and rules file, then
-  the screen) and an equal share of steps 5 and 6.
-- **Rule:** `CLAUDE.md`, Team plan: before a plan is used, check its balance: each partner has two code steps of
-  similar size and an equal share of the review log and the submission.
-
-## 3 · Emulator advice from a guess about the computer (Liron, setup)
-
-- **Generated:** when Liron's emulator (`Medium Phone API 37`, `x86_64`) seemed not to start, the agent wrote that
-  `x86_64` was "probably the problem" on a Mac, and told her to create a new emulator with an `arm64-v8a` image.
-  It assumed an Apple-chip Mac without knowing which Mac she had.
-- **Why wrong:** Liron's MacBook Pro 2019 has an Intel Core i7. On Intel, `x86_64` is the right image and an
-  `arm64` image would not run at all. And the emulator was not broken: it was in its first, slow boot.
-- **Found by:** Liron checked  › About This Mac (Processor: Intel Core i7) and sent a screenshot of the emulator on
-  the Google boot screen.
-- **Fix:** kept the `x86_64` emulator and waited for the first boot to finish. It reached the home screen, and the
-  rotate button worked.
-- **Rule:** `CLAUDE.md`, When unsure: before advice about the computer (emulator, SDK, Gradle errors), ask for the
-  facts first (chip, OS, the exact error); do not guess.
-
-## 4 · A commit under the wrong git identity (Liron, before step 3)
+## 2 · A commit under the wrong git identity (Liron, before step 3)
 
 - **Generated:** commit `784f7b1` ("Step 2: note for Rom, MainActivity missing from the manifest"). The agent
   committed without checking `git config` first. Git had no name or email set on Liron's Mac, so the commit went out
@@ -61,7 +33,7 @@ Things the agent got wrong, how we noticed, and how we fixed them. Each entry en
 - **Rule:** `CLAUDE.md`, Team plan: before the first commit on a computer, check that `git config user.email` is the
   partner's GitHub email; if it is empty, ask, never commit with a default.
 
-## 5 · The template was committed with half-written build files (Rom, step 2)
+## 3 · The template was committed with half-written build files (Rom, step 2)
 
 - **Generated:** commit `8f3a9c9` ("Step 2: Empty Activity template"). The agent committed the Android Studio
   template without reading or building it. `settings.gradle.kts` had no `include(":app")`, the root `plugins` block
@@ -76,7 +48,7 @@ Things the agent got wrong, how we noticed, and how we fixed them. Each entry en
 - **Rule:** `CLAUDE.md`, Done means: never commit files you have not read. A new project or template is committed
   only after `./gradlew assembleDebug` passes on it.
 
-## 6 · The manifest had no Activity, and the green build hid it (Rom, step 2)
+## 4 · The manifest had no Activity, and the green build hid it (Rom, step 2)
 
 - **Generated:** the same template commit `8f3a9c9` had a self-closing `<application ... />` in
   `AndroidManifest.xml`, with no `MainActivity`. When the agent completed the build files in `839dca6`, the build

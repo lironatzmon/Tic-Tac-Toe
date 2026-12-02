@@ -83,15 +83,15 @@ you write code. This file says how we build it and who builds what.
 
 - `./gradlew assembleDebug` and `./gradlew test` pass, and the app was run on the emulator.
 - A green build is not a running app: after any change to the manifest or the Gradle files, launch the app before
-  you commit (step 2: the manifest had no Activity, REVIEW_LOG 6).
+  you commit (step 2: the manifest had no Activity, REVIEW_LOG 4).
 - Never commit files you have not read. A new project or template is committed only after `./gradlew assembleDebug`
-  passes on it (step 2: the template had half-written build files, REVIEW_LOG 5).
+  passes on it (step 2: the template had half-written build files, REVIEW_LOG 3).
 - You listed every file you changed and flagged anything that is not in `SPEC.md`.
 
 ## When unsure
 
 Ask. Do not guess. Before advice about the computer (emulator, SDK, Gradle errors), ask for the facts first:
-the chip, the OS, the exact error (REVIEW_LOG 3).
+the chip, the OS, the exact error.
 
 ---
 
@@ -99,9 +99,9 @@ the chip, the OS, the exact error (REVIEW_LOG 3).
 
 Each partner works from their **own computer, with their own git identity**. Never commit for the other partner.
 Before the first commit on a computer, check that `git config user.email` is the partner's GitHub email; if it is
-empty, ask, never commit with a default (REVIEW_LOG 4).
+empty, ask, never commit with a default (REVIEW_LOG 2).
 Before a plan is used, check its balance: each partner has two code steps of similar size and an equal share of
-the review log and the submission (REVIEW_LOG 2).
+the review log and the submission.
 Before you start a step: `git pull`. When it is done: commit it and push. One step at a time, in order,
 so there are no conflicts. Commit messages start with the step: `Step 2: game rules and tests`.
 
@@ -160,7 +160,7 @@ Read `docs/lecture-04-checklist.md` first: it is what lecture 4 grades.
 
 ### Step 5 · Both
 
-**Status:** Liron's entries are done (1 to 4 in `REVIEW_LOG.md`). **Rom: add yours, at least 2, numbered from 5.**
+**Status:** done. Liron: entries 1 and 2, Rom: entries 3 and 4 in `REVIEW_LOG.md`.
 Claude, when you work with Rom: read `REVIEW_LOG.md` first, then help Rom write her own entries from real mistakes
 in her steps (2 and 4). Do not invent any. Candidates that really happened in step 2:
 
