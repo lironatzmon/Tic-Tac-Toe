@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -23,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.colman.tictactoe.R
 import com.colman.tictactoe.ui.preview.ThemePreviews
+import com.colman.tictactoe.ui.theme.BoardMaxSize
 import com.colman.tictactoe.ui.theme.TicTacToeTheme
 import com.colman.tictactoe.ui.theme.spacing
 
@@ -85,7 +87,10 @@ fun GameContent(
             enabled = !isOver,
             onCellClick = onCellClick,
             // Takes the height left after the text and the button, so the board fits in landscape too.
-            modifier = Modifier.weight(1f, fill = false),
+            // The screen, not the Board, caps its width, so it stays a sensible size on a tablet.
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .widthIn(max = BoardMaxSize),
         )
 
         if (isOver) {

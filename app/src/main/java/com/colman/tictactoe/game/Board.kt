@@ -34,7 +34,7 @@ import com.colman.tictactoe.ui.theme.spacing
 private const val SIZE = 3
 
 /**
- * The 3 × 3 board. Square, as big as the space it gets, and never wider than [BoardMaxSize].
+ * The 3 × 3 board. Square and as big as the space it gets; the screen decides its maximum width.
  * [winningLine] is empty unless someone has won. When [enabled] is false no cell can be tapped.
  */
 @Composable
@@ -46,9 +46,7 @@ fun Board(
     modifier: Modifier = Modifier,
 ) {
     Column(
-        modifier = modifier
-            .widthIn(max = BoardMaxSize)
-            .aspectRatio(1f, matchHeightConstraintsFirst = true),
+        modifier = modifier.aspectRatio(1f, matchHeightConstraintsFirst = true),
         verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
     ) {
         for (row in 0 until SIZE) {
