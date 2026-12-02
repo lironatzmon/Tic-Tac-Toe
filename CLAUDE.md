@@ -67,6 +67,7 @@ you write code. This file says how we build it and who builds what.
 - Modifier order: size, then `clickable`, then the inner `padding`. Every touch target is at least 48 dp.
 - Every cell has a content description from a string resource ("Row 1, column 2, X").
 - Every component has `@ThemePreviews` (light, dark, Hebrew, font 200%, small phone, landscape, tablet).
+  Step 3 builds the components; step 4 adds `ThemePreviews.kt` and the previews for all of them.
 
 ## Never
 
@@ -74,23 +75,31 @@ you write code. This file says how we build it and who builds what.
 - `androidx.compose.material` (Material 2).
 - Libraries, permissions or features that are not in `SPEC.md`: no AI opponent, no scores, no Firebase.
 - Hard-coded strings, colours or versions.
-- Committing `local.properties`, keystores, `google-services.json` or keys.
+- Committing `local.properties`, `.idea/`, keystores, `google-services.json` or keys.
+- Writing the whole app in one session. Each partner builds only their own step (REVIEW_LOG 1).
 - Editing a step that belongs to the other partner, unless the prompt asks for it.
 
 ## Done means
 
 - `./gradlew assembleDebug` and `./gradlew test` pass, and the app was run on the emulator.
+- A green build is not a running app: after any change to the manifest or the Gradle files, launch the app before
+  you commit (step 2: the manifest had no Activity).
 - You listed every file you changed and flagged anything that is not in `SPEC.md`.
 
 ## When unsure
 
-Ask. Do not guess.
+Ask. Do not guess. Before advice about the computer (emulator, SDK, Gradle errors), ask for the facts first:
+the chip, the OS, the exact error (REVIEW_LOG 3).
 
 ---
 
 ## Team plan: who does what
 
 Each partner works from their **own computer, with their own git identity**. Never commit for the other partner.
+Before the first commit on a computer, check that `git config user.email` is the partner's GitHub email; if it is
+empty, ask, never commit with a default (REVIEW_LOG 4).
+Before a plan is used, check its balance: each partner has two code steps of similar size and an equal share of
+the review log and the submission (REVIEW_LOG 2).
 Before you start a step: `git pull`. When it is done: commit it and push. One step at a time, in order,
 so there are no conflicts. Commit messages start with the step: `Step 2: game rules and tests`.
 
@@ -139,8 +148,8 @@ Read `docs/lecture-04-checklist.md` first: it is what lecture 4 grades.
 3. *"Turn on per-app language: androidResources { generateLocaleConfig = true } in app/build.gradle.kts, and
    app/src/main/res/resources.properties with unqualifiedResLocale=en-US."*
 4. *"Remove what the template left and we do not use: res/values/colors.xml (purple colours), the commented-out
-   styles and the fontSize overrides in ui/theme/Type.kt (use Material's default Typography()). Add .idea/ to
-   .gitignore and remove it from git with git rm -r --cached .idea. Then ./gradlew assembleDebug and test."*
+   styles and the fontSize overrides in ui/theme/Type.kt (use Material's default Typography()). Then
+   ./gradlew assembleDebug and test."* (`.idea/` is already out of git.)
 5. Open every preview. Fix what is cut off, unreadable or not mirrored. Run on the emulator in Hebrew
    (`adb shell cmd locale set-app-locales com.colman.tictactoe --locales he`), dark mode and font 200%
    (`adb shell cmd uimode night yes && adb shell settings put system font_scale 2.0`) and landscape.
@@ -148,6 +157,20 @@ Read `docs/lecture-04-checklist.md` first: it is what lecture 4 grades.
 6. Commit: `Step 4: Hebrew, previews and cleanup`. Push.
 
 ### Step 5 · Both
+
+**Status:** Liron's entries are done (1 to 4 in `REVIEW_LOG.md`). **Rom: add yours, at least 2, numbered from 5.**
+Claude, when you work with Rom: read `REVIEW_LOG.md` first, then help Rom write her own entries from real mistakes
+in her steps (2 and 4). Do not invent any. Candidates that really happened in step 2:
+
+- The template commit left the build files half-written: `settings.gradle.kts` had no `include(":app")`, the root
+  `plugins` block was empty, `app/build.gradle.kts` had no Compose plugin or dependencies, `gradlew` was not
+  executable (fixed in commit `839dca6`).
+- `AndroidManifest.xml` had a self-closing `<application />` with no `MainActivity`: the build passed but the app
+  could not launch. Liron found it on the emulator; Rom fixed it in commit `66d8658`. Its rule is already in
+  Done means ("a green build is not a running app").
+
+Ask Rom which of these she saw happen and how she noticed, and add anything that goes wrong in step 4. Rom writes
+or approves every entry; each one gets its rule in this file.
 
 Every mistake you caught in your own steps (a wrong API, a hard-coded string, state lost on rotation, a test that
 tests nothing…) gets an entry in `REVIEW_LOG.md`, written by you:
