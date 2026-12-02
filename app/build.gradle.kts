@@ -34,6 +34,10 @@ android {
     buildFeatures {
         compose = true
     }
+    androidResources {
+        // Per-app language: Settings › Apps › Tic Tac Toe › Language offers English and Hebrew.
+        generateLocaleConfig = true
+    }
 }
 
 dependencies {

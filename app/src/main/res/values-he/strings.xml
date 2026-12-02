@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">איקס עיגול</string>
+
+    <!-- %1$s is the mark, X or O. -->
+    <string name="status_turn">התור של %1$s</string>
+    <string name="status_wins">ניצחון ל־%1$s</string>
+    <string name="status_draw">תיקו</string>
+    <string name="play_again">משחק חדש</string>
+
+    <!-- Read by TalkBack for each cell. %1$d row, %2$d column (from 1), %3$s the mark or cell_empty. -->
+    <string name="cell_description">שורה %1$d, עמודה %2$d, %3$s</string>
+    <string name="cell_empty">ריק</string>
+</resources>

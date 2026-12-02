@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -21,6 +22,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import com.colman.tictactoe.R
+import com.colman.tictactoe.ui.preview.ThemePreviews
+import com.colman.tictactoe.ui.theme.TicTacToeTheme
 import com.colman.tictactoe.ui.theme.spacing
 
 /**
@@ -107,3 +110,31 @@ internal fun markName(player: Player): String = when (player) {
     Player.X -> stringResource(R.string.mark_x)
     Player.O -> stringResource(R.string.mark_o)
 }
+
+/** Plays [moves] in order from a new game, X first. Only for the previews. */
+private fun gameAfter(vararg moves: Int): Game = moves.fold(Game()) { game, index -> game.play(index) }
+
+@Composable
+private fun GameContentPreview(game: Game) {
+    TicTacToeTheme {
+        Surface {
+            GameContent(game = game, onCellClick = {}, onPlayAgain = {})
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun GameContentNewGamePreview() = GameContentPreview(Game())
+
+@ThemePreviews
+@Composable
+private fun GameContentMidGamePreview() = GameContentPreview(gameAfter(0, 4, 8))
+
+@ThemePreviews
+@Composable
+private fun GameContentXWinsPreview() = GameContentPreview(gameAfter(0, 3, 1, 4, 2))
+
+@ThemePreviews
+@Composable
+private fun GameContentDrawPreview() = GameContentPreview(gameAfter(0, 1, 2, 4, 3, 5, 7, 6, 8))

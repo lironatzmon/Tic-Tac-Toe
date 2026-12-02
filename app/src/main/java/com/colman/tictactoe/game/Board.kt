@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -25,7 +26,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.colman.tictactoe.R
+import com.colman.tictactoe.ui.preview.ThemePreviews
 import com.colman.tictactoe.ui.theme.BoardMaxSize
+import com.colman.tictactoe.ui.theme.TicTacToeTheme
 import com.colman.tictactoe.ui.theme.spacing
 
 private const val SIZE = 3
@@ -119,4 +122,56 @@ private fun MarkIcon(@DrawableRes drawable: Int, tint: Color) {
         tint = tint,
         modifier = Modifier.fillMaxSize(),
     )
+}
+
+@ThemePreviews
+@Composable
+private fun BoardPreview() {
+    // X wins on the diagonal 0, 4, 8; O has two marks.
+    val game = listOf(0, 1, 4, 2, 8).fold(Game()) { played, index -> played.play(index) }
+    val winningLine = when (val outcome = game.outcome) {
+        is Outcome.Won -> outcome.line
+        is Outcome.Playing, Outcome.Draw -> emptyList()
+    }
+    TicTacToeTheme {
+        Surface {
+            Board(
+                cells = game.cells,
+                winningLine = winningLine,
+                enabled = false,
+                onCellClick = {},
+                modifier = Modifier.padding(MaterialTheme.spacing.large),
+            )
+        }
+    }
+}
+
+/** The four looks of a cell side by side: empty, X, O, and an O on the winning line. */
+@ThemePreviews
+@Composable
+private fun CellPreview() {
+    val looks = listOf<Pair<Player?, Boolean>>(null to false, Player.X to false, Player.O to false, Player.O to true)
+    TicTacToeTheme {
+        Surface {
+            Row(
+                modifier = Modifier
+                    .padding(MaterialTheme.spacing.large)
+                    .widthIn(max = BoardMaxSize)
+                    .aspectRatio(looks.size.toFloat()),
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
+            ) {
+                looks.forEachIndexed { column, (mark, isWinning) ->
+                    val markText = mark?.let { markName(it) } ?: stringResource(R.string.cell_empty)
+                    Cell(
+                        mark = mark,
+                        isWinning = isWinning,
+                        enabled = mark == null,
+                        contentDescription = stringResource(R.string.cell_description, 1, column + 1, markText),
+                        onClick = {},
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
 }
