@@ -83,7 +83,9 @@ you write code. This file says how we build it and who builds what.
 
 - `./gradlew assembleDebug` and `./gradlew test` pass, and the app was run on the emulator.
 - A green build is not a running app: after any change to the manifest or the Gradle files, launch the app before
-  you commit (step 2: the manifest had no Activity).
+  you commit (step 2: the manifest had no Activity, REVIEW_LOG 6).
+- Never commit files you have not read. A new project or template is committed only after `./gradlew assembleDebug`
+  passes on it (step 2: the template had half-written build files, REVIEW_LOG 5).
 - You listed every file you changed and flagged anything that is not in `SPEC.md`.
 
 ## When unsure

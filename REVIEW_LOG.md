@@ -60,3 +60,32 @@ Things the agent got wrong, how we noticed, and how we fixed them. Each entry en
   pushed, so it stays as it is.
 - **Rule:** `CLAUDE.md`, Team plan: before the first commit on a computer, check that `git config user.email` is the
   partner's GitHub email; if it is empty, ask, never commit with a default.
+
+## 5 · The template was committed with half-written build files (Rom, step 2)
+
+- **Generated:** commit `8f3a9c9` ("Step 2: Empty Activity template"). The agent committed the Android Studio
+  template without reading or building it. `settings.gradle.kts` had no `include(":app")`, the root `plugins` block
+  was empty, `app/build.gradle.kts` had no Compose plugin, no `buildFeatures { compose = true }` and no Compose
+  dependencies, and `gradlew` was not executable.
+- **Why wrong:** `CLAUDE.md`, Commands: `./gradlew assembleDebug` must pass after every change. This commit could not
+  build at all, and it was the base the rest of step 2 was built on.
+- **Found by:** the agent's own review, when it read the build files later in the step 2 session.
+- **Fix:** commit `839dca6` ("Step 2: complete template files"): `include(":app")` in the settings, the plugins in
+  the root build file, the Compose plugin, `buildFeatures` and the Compose dependencies in `app/build.gradle.kts`
+  (all through the version catalog, `libs.*`), and `gradlew` made executable.
+- **Rule:** `CLAUDE.md`, Done means: never commit files you have not read. A new project or template is committed
+  only after `./gradlew assembleDebug` passes on it.
+
+## 6 · The manifest had no Activity, and the green build hid it (Rom, step 2)
+
+- **Generated:** the same template commit `8f3a9c9` had a self-closing `<application ... />` in
+  `AndroidManifest.xml`, with no `MainActivity`. When the agent completed the build files in `839dca6`, the build
+  passed, and it treated the template as working without launching the app.
+- **Why wrong:** `CLAUDE.md`, Layout: `MainActivity` is the app's only Activity, and an Activity the manifest does
+  not declare cannot be launched. Done means also asks for the app to be run on the emulator, not only built.
+- **Found by:** Liron, on the emulator: the app installed but would not open. Liron left a note in `CLAUDE.md`
+  (commit `784f7b1`).
+- **Fix:** commit `66d8658` ("Step 2: declare MainActivity in the manifest"): `MainActivity` added as the launcher
+  Activity (`exported="true"`, a `MAIN` / `LAUNCHER` intent filter), and Liron's note removed.
+- **Rule:** `CLAUDE.md`, Done means: a green build is not a running app; after any change to the manifest or the
+  Gradle files, launch the app before you commit.
